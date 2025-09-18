@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day1 - Introduction to Web Development</title>
+</head>
+<body>
+    <header>
+        <h1>Day1 - Introduction to Web Development</h1>
+        <nav>
+            <a href="index.html">Back to Index</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <h2>How Does the Internet Work?</h2>
+
+        <h3>Principle 1: The Need to Share Information</h3>
+        <p>The most fundamental truth is that we have information on one computer (Computer A) and we want it to be on another computer (Computer B). These computers are not in the same room.</p>
+         <img src="images/day1/connectByWire.webp" height="300px" width="450px" alt="Two computers connected by wire">
+        <p>The simplest way is to physically carry the information (e.g., on a USB stick). This works, but it's slow and doesn't scale. We need a direct, electronic connection. So, we run a cable between Computer A and Computer B and send signals representing 1s and 0s. This creates the most basic form of a network: a direct link.</p>
+
+        <h3>Principle 2: The Problem of Scale</h3>
+        <p>This works for two computers. But if we have three or more, the number of required cables grows very fast. For 100 computers, we would need thousands of cables. This is not practical, so we need another solution.</p>
+
+        <h3>Principle 3: Connecting Networks</h3>
+        <p>Local networks can exist in different offices. To connect them, we use a special device called a <b>Router</b>. Routers pass messages between networks. The Internet is simply a "network of networks," all connected by routers.</p>
+         <img src="images/day1/router.webp" height="300px" width="450ppx" alt="Router image">
+        <h3>Principle 4: Addressing</h3>
+        <p>Every device needs a unique address, like houses need street numbers. This is why we use <b>IP Addresses</b> (e.g., 142.250.184.142). Routers use IP addresses to decide where to send data.</p>
+
+        <h3>Principle 5: Reliability and Packets</h3>
+        <p>Large files are broken into smaller parts called <b>Packets</b>. Each packet contains the data, source and destination IPs, and an order number. Packets may travel different routes but are reassembled at the destination. The system of rules used is called <b>TCP/IP</b>.</p>
+        <img src="images/day1/packets.webp" height="300px" width="450px" alt="Packets image">
+        <h2>IP Address</h2>
+<p>An <b>IP Address (Internet Protocol Address)</b> is a unique number given to every device connected to a network, just like a house address helps identify a location.</p>
+
+<h3>Types of IP Addresses:</h3>
+
+<h4>1. IPv4 (Internet Protocol version 4)</h4>
+<ul>
+  <li>A 32-bit address divided into four parts (0–255).</li>
+  <li>Example: <code>172.217.16.142</code></li>
+  <img src="images/day1/ipv4webp.webp" height="300px" width="450px"alt="IPv4 Image">
+  <li>Provides about <b>4.3 billion unique addresses</b>, but this is not enough for the billions of devices we use today.</li>
+  <li>To manage this, we use:
+    <ul>
+      <li><b>Private IPs</b> → used inside local networks (like your home Wi-Fi).</li>
+      <li><b>Public IPs</b> → used for global communication over the internet.</li>
+    </ul>
+  </li>
+</ul>
+     
+        <h2>Public vs Private IP</h2>
+        <h3>Public IP Address</h3>
+        <p>A unique global address assigned by your ISP. This is how your home or server is identified on the Internet.</p>
+        
+        <h3>Private IP Address</h3>
+        <p>Used inside local networks. They don’t need to be globally unique. Common ranges include 192.168.x.x, 10.x.x.x, and 172.16.x.x.</p>
+        <img src="images/day1/IPAddress.webp" height="300px" width="450px" alt="IP Address Image">
+        <h2>IPv6</h2>
+        
+        <h4>2. IPv6 (Internet Protocol version 6)</h4>
+<ul>
+  <li>A 128-bit address, created to solve the shortage of IPv4 addresses.</li>
+  <li>Example: <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code></li>
+  <img src="images/day1/IPv6.webp" height="300px" width="450px"alt="IPv6 Image">
+  <li>Provides an almost unlimited number of addresses, enough for the future.</li>
+</ul>
+        <h2>MAC Address</h2>
+        <p>A unique hardware identifier for network devices. Example formats: 3C:22:FB:A3:B4:C5 or 3c22.fba3.b4c5.</p>
+        <p>A MAC address is a 48-bit number. To make it readable for humans, it's typically written as **12 hexadecimal digits**.</p> 
+        <img src="images/day1/MacAddress.webp" height="300px" width="450px"alt="Mac address image">
+       
+        <h2>Port Numbers</h2>
+        <p>Ports identify services on a device. They range from 0–65535. For example, HTTP uses port 80, HTTPS uses port 443.</p>
+        <p>A port number is a 16-bit unsigned integer.
+
+Let's break that down:
+
+- 16-bit:This means the number is stored using 16 binary digits (1s and 0s).
+- Unsigned:This means it cannot be negative. The values are all positive.
+
+Because it's a 16-bit number, the total number of possible ports is 2^16, which equals 65,536.</p>
+        <img src="images/day1/port.webp" height="300px" width="450px" alt="">
+       
+        <h2>DNS</h2>
+        <p>DNS translates domain names into IP addresses. The process involves checking caches, recursive resolvers, root servers, TLD servers, and authoritative name servers before giving the final IP address to your browser.</p>
+        <img src="images/day1/dns.webp" height="300px" width="450px" alt="">
+        <h2>How DNS Works</h2>
+<p>DNS (Domain Name System) translates human-friendly names like <b>google.com</b> into IP addresses so computers can connect.</p>
+
+<h3>Step 1: Cache Check</h3>
+<p>Your browser, operating system, or router first checks if it already knows the IP address. If found, the website loads instantly.</p>
+
+<h3>Step 2: Recursive Resolver</h3>
+<p>If not cached, the request goes to a <b>Recursive Resolver</b> (usually provided by your ISP or public servers like Google 8.8.8.8). It finds the answer on your behalf.</p>
+
+<h3>Step 3: DNS Hierarchy</h3>
+<ul>
+  <li><b>Root Servers</b> → Direct to the correct domain extension (like .com).</li>
+  <li><b>TLD Servers</b> → Point to the domain’s authoritative servers.</li>
+  <li><b>Authoritative Server</b> → Provides the final IP address.</li>
+</ul>
+
+<h3>Step 4: Response</h3>
+<p>The resolver sends the IP back to your computer and also stores it temporarily (cache) for faster future access.</p>
+
+<h3>Step 5: Connection</h3>
+<p>With the IP address, your browser connects to the website server and loads the page.</p>
+
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 Coder Army | <a href="index.html">Back to Index</a></p>
+    </footer>
+</body>
+</html>

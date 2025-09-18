@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day3 - HTML Nested Lists and Tables</title>
+</head>
+<body>
+    <header>
+  <h1>Day3 - HTML Nested Lists and Tables</h1>
+      <nav>
+            <a href="index.html">Back to Index</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <section>
+            <h2>1. Nested Lists</h2>
+            <p><strong>Definition:</strong> A list inside another list. Can be unordered (<code>&lt;ul&gt;</code>) or ordered (<code>&lt;ol&gt;</code>).</p>
+
+            <h3>Example 1:</h3>
+            <pre>
+&lt;ul&gt;
+  &lt;li&gt;Fruits
+    &lt;ul&gt;
+      &lt;li&gt;Apple&lt;/li&gt;
+      &lt;li&gt;Mango&lt;/li&gt;
+      &lt;li&gt;Banana&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Vegetables
+    &lt;ul&gt;
+      &lt;li&gt;Carrot&lt;/li&gt;
+      &lt;li&gt;Potato&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+            </pre>
+
+            <h3>Output:</h3>
+            <ul>
+                <li>Fruits
+                    <ul>
+                        <li>Apple</li>
+                        <li>Mango</li>
+                        <li>Banana</li>
+                    </ul>
+                </li>
+                <li>Vegetables
+                    <ul>
+                        <li>Carrot</li>
+                        <li>Potato</li>
+                    </ul>
+                </li>
+            </ul>
+       <h3>Example 2:</h3>
+           <pre>
+&lt;ol&gt;
+  &lt;li&gt;
+    &lt;h2&gt;Foundational Concept&lt;/h2&gt;
+    &lt;p&gt;Start with absolute basics&lt;/p&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;
+    &lt;h2&gt;Core Computer Science&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Algorithm and Data Structures&lt;/li&gt;
+      &lt;li&gt;Database System&lt;/li&gt;
+      &lt;li&gt;
+        &lt;h2&gt;Web Development&lt;/h2&gt;
+        &lt;ol&gt;
+          &lt;li&gt;HTML Fundamentals&lt;/li&gt;
+          &lt;li&gt;CSS Styling&lt;/li&gt;
+          &lt;li&gt;
+            &lt;h4&gt;JavaScript Fundamentals&lt;/h4&gt;
+            &lt;ul&gt;
+              &lt;li&gt;Variables and Data Types&lt;/li&gt;
+              &lt;li&gt;Functions&lt;/li&gt;
+              &lt;li&gt;Conditional Logic&lt;/li&gt;
+              &lt;li&gt;Loops&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/li&gt;
+      &lt;li&gt;Operating System&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;
+    &lt;h2&gt;Specialization&lt;/h2&gt;
+    &lt;p&gt;Choose an advanced field&lt;/p&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+</pre>
+ <h3>Output:</h3>
+<ol>
+  <li>
+    <h2>Foundational Concept</h2>
+    <p>Start with absolute basics</p>
+  </li>
+
+  <li>
+    <h2>Core Computer Science</h2>
+    <ul>
+      <li>Algorithm and Data Structures</li>
+      <li>Database System</li>
+      <li>
+        <h2>Web Development</h2>
+        <ol>
+          <li>HTML Fundamentals</li>
+          <li>CSS Styling</li>
+          <li>
+            <h4>JavaScript Fundamentals</h4>
+            <ul>
+              <li>Variables and Data Types</li>
+              <li>Functions</li>
+              <li>Conditional Logic</li>
+              <li>Loops</li>
+            </ul>
+          </li>
+        </ol>
+      </li>
+      <li>Operating System</li>
+    </ul>
+  </li>
+
+  <li>
+    <h2>Specialization</h2>
+    <p>Choose an advanced field</p>
+  </li>
+</ol>
+        </section>
+       <hr>
+        <section>
+            <h2>2. Tables</h2>
+            <p><strong>Definition:</strong> Tables are used to display data in rows and columns.</p>
+
+            <h3>Important Tags:</h3>
+            <ul>
+                <li><code>&lt;table&gt;</code> → Defines the table</li>
+                <li><code>&lt;tr&gt;</code> → Table row</li>
+                <li><code>&lt;th&gt;</code> → Table header (bold + centered)</li>
+                <li><code>&lt;td&gt;</code> → Table data cell</li>
+                <li><code>&lt;caption&gt;</code> → Title for the table</li>
+            </ul>
+
+            <h3>Example 1:</h3>
+            <pre>
+&lt;table border="1"&gt;
+  &lt;caption&gt;Student Marks&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Subject&lt;/th&gt;
+    &lt;th&gt;Marks&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Arjun&lt;/td&gt;
+    &lt;td&gt;Math&lt;/td&gt;
+    &lt;td&gt;95&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Riya&lt;/td&gt;
+    &lt;td&gt;Science&lt;/td&gt;
+    &lt;td&gt;88&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+            </pre>
+
+            <h3>Output:</h3>
+            <table border="1">
+                <caption>Student Marks</caption>
+                <tr>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                </tr>
+                <tr>
+                    <td>Arjun</td>
+                    <td>Math</td>
+                    <td>95</td>
+                </tr>
+                <tr>
+                    <td>Riya</td>
+                    <td>Science</td>
+                    <td>88</td>
+                </tr>
+            </table>
+            <pre>
+                <h3>Example 2:</h3>
+&lt;table border="2"&gt;
+    &lt;tr&gt;
+        &lt;th colspan="6"&gt;Time Table&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td rowspan="6"&gt;Hours&lt;/td&gt;
+        &lt;td&gt;Science&lt;/td&gt;
+        &lt;td&gt;Maths&lt;/td&gt;
+        &lt;td&gt;Science&lt;/td&gt;
+        &lt;td&gt;Maths&lt;/td&gt;
+        &lt;td&gt;Arts&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Science&lt;/td&gt;
+        &lt;td&gt;Maths&lt;/td&gt;
+        &lt;td&gt;Science&lt;/td&gt;
+        &lt;td&gt;Maths&lt;/td&gt;
+        &lt;td&gt;Arts&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th colspan="5"&gt;Lunch&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Science&lt;/td&gt;
+        &lt;td&gt;Maths&lt;/td&gt;
+        &lt;td&gt;Science&lt;/td&gt;
+        &lt;td&gt;Maths&lt;/td&gt;
+        &lt;td rowspan="2"&gt;Project&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Science&lt;/td&gt;
+        &lt;td&gt;Maths&lt;/td&gt;
+        &lt;td&gt;Science&lt;/td&gt;
+        &lt;td&gt;Maths&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+</pre>
+ <h3>Output:</h3>
+   <table border="2">
+    <tr>
+        <th colspan="6">Time Table</th>
+    </tr>
+    <tr>
+        <td rowspan="6">Hours</td>
+        <td>Science</td>
+        <td>Maths</td>
+        <td>Science</td>
+        <td>Maths</td>
+        <td>Arts</td>
+    </tr>
+    <tr>
+        <td>Science</td>
+        <td>Maths</td>
+        <td>Science</td>
+        <td>Maths</td>
+        <td>Arts</td>
+    </tr>
+    <tr>
+        <th colspan="5">Lunch</th>
+    </tr>
+    <tr>
+        <td>Science</td>
+        <td>Maths</td>
+        <td>Science</td>
+        <td>Maths</td>
+        <td rowspan="2">Project</td>
+    </tr>
+    <tr>
+        <td>Science</td>
+        <td>Maths</td>
+        <td>Science</td>
+        <td>Maths</td>
+    </tr>
+</table>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 Coder Army | <a href="index.html">Back to Index</a></p>
+</body>
+</html>

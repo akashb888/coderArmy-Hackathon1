@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 6 - HTML Media, Semantic Layout & Project Deployment</title>
+</head>
+<body>
+    <header>
+        <h1>Day 6 - HTML Media, Semantic Layout & Project Deployment</h1>
+        <nav>
+            <a href="index.html">Back to Index</a>
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <h2>Media tags:</h2>
+        <section>
+            <h2>First Principle: The Web is More Than Text and Images</h2>
+            <p>The fundamental truth is that a webpage should be able to deliver any kind of content, not just static text and pictures. For years, this was a major problem. To play a video or audio file, browsers had to rely on third-party plugins like Adobe Flash, QuickTime, or Silverlight. This was inefficient, insecure, and inconsistent across different computers.</p>
+        </section>
+
+        <section>
+            <h3>The Solution: The HTML5 &lt;video&gt; and &lt;audio&gt; Tags</h3>
+            <p>Dedicated tags were introduced to handle media natively.</p>
+        </section>
+
+        <section>
+            <h3>Part 1: Basics - Embedding a Video</h3>
+            <p>The Problem We Immediately Face: If you put this on a page, you'll just see the first frame of the video as a static image. You can't play it, pause it, or change the volume. It's not a video player; it's just a video frame , for example:</p>
+            <pre><code>&lt;video src="./images/day6/BMW-Cinamatic.mp4"&gt;&lt;/video&gt;</code></pre>
+             <p><b>Output:</b></p>
+            <video src="./images/day6/BMW-Cinamatic.mp4"></video>
+            <p>Add <code>controls</code> to display play/pause, volume, and fullscreen options:</p>
+            <p>The controls attribute is a boolean attribute. You don't need to set it to a value (controls="true" is unnecessary); its mere presence turns the feature on, for example:</p>
+            <pre><code>&lt;video src="BMW-Cinematic.mp4" <b><u>controls</u></b>&gt;&lt;/video&gt;</code></pre>
+            <p><b>Output:</b></p>
+            <video src="./images/day6/BMW-Cinamatic.mp4" controls></video>
+        </section>
+            
+        <section>
+            <h2>Part 2: More Attributes</h2>
+            <ul>
+                <li><strong>width / height:</strong> Set video size.</li>
+                <li><strong>autoplay:</strong> Starts video on load (use with <code>muted</code>).</li>
+                <li><strong>loop:</strong> Repeats video when finished.</li>
+                <li><strong>poster:</strong> Set a preview image.</li>
+            </ul>
+            
+         <pre><code>&lt;video src="./images/day6/BMW-Cinamatic.mp4" 
+       poster="./images/day6/BMW-Thumbnail.webp" 
+       controls 
+       autoplay
+       muted
+       width="600" 
+       height="400" 
+       loop&gt;&lt;/video&gt;</code></pre>
+
+        <p><b>Output:</b></p>
+             <video src="./images/day6/BMW-Cinamatic.mp4" 
+       poster="./images/day6/BMW-Thumbnail.webp" 
+       controls 
+       autoplay
+       muted
+       width="600" 
+       height="400" 
+       loop>
+</video>
+  </section>
+             <section>
+            <h3>Part 3: The Audio Tag</h2>
+            <p>Works like <code>&lt;video&gt;</code> but without visuals:</p>
+            <pre><code>&lt;audio src="./images/Day6/spider_man_theme.mp3" controls&gt;&lt;/audio&gt;</code></pre>
+            <p><b>Output:</b></p>
+            <audio src="./images/day6/spider_man_theme.mp3" controls></audio>
+        </section>
+
+        <section>
+            <h3>Part 4: Professional Practices</h2>
+            <h4>a) Not all browsers support the same video formats</h4>
+            <p>Chrome might prefer the modern .webm format, while Safari on an iPhone might only support .mp4. If you only provide one src, some of your users won't be able to see your video.</p>
+            <h5>Using Multiple &lt;source&gt; for Compatibility</h5>
+            <pre><code>&lt;video controls poster="./images/Day6/BMW-Thumbnail.webp"&gt;
+  &lt;source src="./images/day6/BMW-Cinamatic.webm" type="video/webm"&gt;
+  &lt;source src="./images/day6/BMW-Cinamatic.mp4" type="video/mp4"&gt;
+  Sorry, your browser doesn't support embedded videos.
+&lt;/video&gt;</code></pre>
+      <p>This is the robust, professional way to embed media. The type attribute tells the browser what kind of file it is so it doesn't have to waste time downloading a file it can't play.</p>
+          
+       <h4>b) Your video is not accessible</h4>
+
+<p>Users who are deaf or hard of hearing can't understand your video. Users in a noisy environment (or a quiet office) can't listen to the audio. Users speaking another language won't understand it.</p>
+
+<p>The Solution: The &lt;track&gt; Element</p>
+
+The <track> element allows you to add timed text tracks, such as subtitles or captions. It's a self-closing tag that points to a special text file, usually in **WebVTT (.vtt) format**.
+<h5>Accessibility with &lt;track&gt; element</h5>
+            <pre><code>&lt;video controls&gt;
+  &lt;source src="./images/day6/BMW-Cinamatic.webm" type="video/webm"&gt;
+  &lt;source src="./images/day6/BMW-Cinamatic.mp4" type="video/mp4"&gt;
+  &lt;track src="captions_en.vtt" kind="captions" srclang="en" label="English"&gt;
+  &lt;track src="subtitles_es.vtt" kind="subtitles" srclang="es" label="Español"&gt;
+&lt;/video&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2>Comparison of Two Methods</h2>
+            <table border="1" cellpadding="5">
+                <tr>
+                    <th>Feature</th>
+                    <th>Using &lt;source&gt;</th>
+                    <th>Using src Attribute</th>
+                </tr>
+                <tr>
+                    <td>Browser Compatibility</td>
+                    <td>Excellent (multiple fallbacks)</td>
+                    <td>Good, but limited</td>
+                </tr>
+                <tr>
+                    <td>Flexibility</td>
+                    <td>High</td>
+                    <td>Low</td>
+                </tr>
+                <tr>
+                    <td>Simplicity</td>
+                    <td>More complex</td>
+                    <td>Very simple</td>
+                </tr>
+                <tr>
+                    <td>Fallback for Old Browsers</td>
+                    <td>Yes</td>
+                    <td>No</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>Special Symbols Using Entities</h2>
+            <ul>
+                <li>&copy; → <code>&amp;copy;</code></li>
+                <li>&reg; → <code>&amp;reg;</code></li>
+                <li>&trade; → <code>&amp;trade;</code></li>
+                <li>&lt; → <code>&amp;lt;</code></li>
+                <li>&gt; → <code>&amp;gt;</code></li>
+                <li>&amp; → <code>&amp;amp;</code></li>
+                <li>&quot; → <code>&amp;quot;</code></li>
+                <li>&euro; → <code>&amp;euro;</code></li>
+            </ul>
+            <pre><code>&lt;footer&gt;
+  &lt;p&gt;Copyright &amp;copy; 2024 My Website. All Rights Reserved.&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2> Common Mistakes to Avoid</h2>
+            <ul>
+                <li>Forgetting to add fallback text inside <code>&lt;video&gt;</code>.</li>
+                <li>Using only one video format (can break on some browsers).</li>
+                <li>Autoplaying videos with sound → Bad practice.</li>
+                <li>Not optimizing video size → Slows down webpage.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2> Quick Revision Corner</h2>
+            <p><strong>Video basic syntax:</strong></p>
+            <pre><code>&lt;video src="video.mp4" controls&gt;&lt;/video&gt;</code></pre>
+            <p><strong>Audio basic syntax:</strong></p>
+            <pre><code>&lt;audio src="audio.mp3" controls&gt;&lt;/audio&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2> Real-World Uses</h2>
+            <ul>
+                <li>Adding tutorial videos on educational sites.</li>
+                <li>Background music in portfolio websites (with mute option).</li>
+                <li>Product demo videos on e-commerce pages.</li>
+            </ul>
+        </section>
+        <section>
+            <hr>
+    <h2> Header, Main & Footer</h2>
+    <p>These are semantic HTML5 tags that give meaning to the structure of a webpage.</p>
+
+    <h3> &lt;header&gt;</h3>
+    <ul>
+        <li>Represents the top section of a webpage or a section.</li>
+        <li>Usually contains logo, navigation, or introductory content.</li>
+        <li>There can be multiple <code>&lt;header&gt;</code> elements in one page (e.g., one for site, one for article).</li>
+    </ul>
+    <pre><code>&lt;header&gt;
+  &lt;h1&gt;My Website&lt;/h1&gt;
+  &lt;nav&gt;
+    &lt;a href="index.html"&gt;Home&lt;/a&gt; |
+    &lt;a href="about.html"&gt;About&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+
+    <h3> &lt;main&gt;</h3>
+    <ul>
+        <li>Represents the main content of the webpage.</li>
+        <li>Should contain only one <code>&lt;main&gt;</code> per page.</li>
+        <li>Excludes content that repeats (like headers, footers, sidebars).</li>
+    </ul>
+    <pre><code>&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Welcome to My Blog&lt;/h2&gt;
+    &lt;p&gt;This is where the main content goes.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre>
+
+    <h3> &lt;footer&gt;</h3>
+    <ul>
+        <li>Appears at the bottom of a webpage or a section.</li>
+        <li>Contains copyright info, contact links, or site navigation.</li>
+        <li>Can be used multiple times (for whole site and for articles).</li>
+    </ul>
+    <pre><code>&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2025 My Website | All Rights Reserved&lt;/p&gt;
+  &lt;a href="contact.html"&gt;Contact Us&lt;/a&gt;
+&lt;/footer&gt;</code></pre>
+
+    <h3>Quick Points</h3>
+    <ul>
+        <li><code>&lt;header&gt;</code> = Top area / introduction.</li>
+        <li><code>&lt;main&gt;</code> = Core unique content.</li>
+        <li><code>&lt;footer&gt;</code> = Bottom area / summary.</li>
+        <li>These tags improve **SEO** and **Accessibility**.</li>
+    </ul>
+</section>
+  <section>
+    <hr>
+    <h2>Deploying Project on Vercel</h2>
+    <p>Vercel is a free hosting platform mainly used for frontend projects (HTML, CSS, JavaScript, React, Next.js, etc.). It allows you to deploy your project online in a few simple steps.</p>
+
+    <h3>Steps to Deploy</h3>
+    <ol>
+        <li><strong>Create a Vercel account:</strong> Go to <a href="https://vercel.com" target="_blank">vercel.com</a> and sign up (GitHub account is easiest).</li>
+        <li><strong>Prepare your project:</strong> Keep all files (HTML, CSS, JS, images) in a single folder. Make sure the homepage file is <code>index.html</code>.</li>
+        <li><strong>Connect GitHub repository:</strong> Push your project folder to GitHub → Import the repository in Vercel.</li>
+        <li><strong>Automatic Deployment:</strong> Vercel will build and deploy your site. You’ll get a live link like <code>https://myproject.vercel.app</code>.</li>
+        <li><strong>Updates:</strong> Whenever you push changes to GitHub, Vercel automatically updates your live site.</li>
+    </ol>
+
+
+    <h3>Real-World Use</h3>
+    <ul>
+        <li>Host your portfolio website.</li>
+        <li>Deploy React apps and projects to share with others.</li>
+        <li>Share your learning projects with teachers, friends, or recruiters.</li>
+    </ul>
+</section>
+
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 Coder Army | <a href="index.html">Back to Index</a></p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,279 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day5 - HTML Forms</title>
+</head>
+<body>
+  <header>
+    <h1>Day5 - HTML Forms</h1>
+    <nav>
+      <a href="index.html">Back to Index</a>
+    </nav>
+    <hr>
+  </header>
+  
+  <main>
+    <h2>The First Principle: The Web Needs to Be a Two-Way Street</h2>
+    <p>
+      A website isn’t just a brochure; it must also collect information from users. 
+      Without forms, you couldn’t log in, search, shop, or comment online.
+    </p>
+
+    <p>The solution: the HTML <code>&lt;form&gt;</code> element. It includes various tags like:</p>
+    <h3>1. Text Input</h3>
+<p>Creates a single-line text box for entering plain text, for example:</p>
+<pre><code>&lt;input type="text" placeholder="Enter your name"&gt;</code></pre>
+<p><b>Output:</b></p>
+<input type="text" placeholder="Enter your name">
+
+<h3>2. Password Input</h3>
+<p>Creates a password field where the typed characters are hidden, for example:</p>
+<pre><code>&lt;input type="password" placeholder="Enter password"&gt;</code></pre>
+<p><b>Output:</b></p>
+<input type="password" placeholder="Enter password">
+
+<h3>3. Radio Buttons</h3>
+<p>Creates radio buttons where only one option from the group can be selected, for example:</p>
+<pre><code>&lt;input type="radio" name="gender"&gt; Male
+&lt;input type="radio" name="gender"&gt; Female</code></pre>
+<p><b>Output:</b></p>
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female
+
+<h3>4. Checkboxes</h3>
+<p>Creates checkboxes where multiple options can be selected at the same time, for example:</p>
+<pre><code>&lt;input type="checkbox"&gt; Pizza
+&lt;input type="checkbox"&gt; Burger</code></pre>
+<p><b>Output:</b></p>
+<input type="checkbox"> Pizza
+<input type="checkbox"> Burger
+
+<h3>5. Button</h3>
+<p>Creates a clickable button which can be used for submitting forms or triggering actions, for example:</p>
+<pre><code>&lt;button type="submit"&gt;Submit&lt;/button&gt;</code></pre>
+<p><b>Output:</b></p>
+<button type="submit">Submit</button>
+
+<h3>6. Submit Input</h3>
+<p>Creates a submit button that sends the form data to the server, for example:</p>
+<pre><code>&lt;input type="submit" value="Send"&gt;</code></pre>
+<p><b>Output:</b></p>
+<input type="submit" value="Send">
+
+<h3>7. Textarea</h3>
+<p>Creates a multi-line text box for entering longer text, for example:</p>
+<pre><code>&lt;textarea rows="4" cols="40"&gt;&lt;/textarea&gt;</code></pre>
+<p><b>Output:</b></p>
+<textarea rows="4" cols="40"></textarea>
+
+<h3>8. Select Dropdown</h3>
+<p>Creates a dropdown menu for selecting one option from multiple choices, for example:</p>
+<pre><code>&lt;select&gt;
+  &lt;option&gt;India&lt;/option&gt;
+  &lt;option&gt;USA&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+<p><b>Output:</b></p>
+<select>
+  <option>India</option>
+  <option>USA</option>
+</select>
+
+<h3>9. Number Input</h3>
+<p>Creates a field for entering numeric values with optional min and max limits, for example:</p>
+<pre><code>&lt;input type="number" min="1" max="10"&gt;</code></pre>
+<p><b>Output:</b></p>
+<input type="number" min="1" max="10">
+
+<h3>10. Date Picker</h3>
+<p>Creates a calendar date picker where users can select a date, for example:</p>
+<pre><code>&lt;input type="date"&gt;</code></pre>
+<p><b>Output:</b></p>
+<input type="date">
+
+<h3>11. File Upload</h3>
+<p>Creates a file upload option that lets users select files from their device, for example:</p>
+<pre><code>&lt;input type="file"&gt;</code></pre>
+<p><b>Output:</b></p>
+<input type="file">
+
+<h3>12. Color Picker</h3>
+<p>Creates a color picker that allows users to choose a color from a palette, for example:</p>
+<pre><code>&lt;input type="color"&gt;</code></pre>
+<p><b>Output:</b></p>
+<input type="color">
+
+<h3>13. Range Slider</h3>
+<p>Creates a slider that allows users to select a value from a specified range, for example:</p>
+<pre><code>&lt;input type="range" min="0" max="100"&gt;</code></pre>
+<p><b>Output:</b></p>
+<input type="range" min="0" max="100">
+
+<h2>For Example:</h2>
+<p>Here is HTML Form for a Job Application Form:</p>
+<pre><code>
+&lt;form action=""&gt;
+    &lt;h2&gt;Personal Information&lt;/h2&gt;
+    &lt;label for="name"&gt;Full Name:&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="text" name="UserName" id="name"&gt;
+    &lt;br&gt;
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="text" name="Email" id="email"&gt;
+    &lt;br&gt;
+    &lt;label for="Linkdin"&gt;Linkdin Profilr URL:&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="text" name="linkdin" id="Linkdin" placeholder="https://linkdin.com/in/yourname"&gt;
+    &lt;hr&gt;
+    &lt;h2&gt;Professional Experience&lt;/h2&gt;
+    &lt;label for="file"&gt;Upload your Resume (PDF or DOCX):&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="file" name="file" id="file"&gt;
+    &lt;br&gt;
+    &lt;label for="letter"&gt;Cover letter:&lt;/label&gt;
+    &lt;br&gt;
+    &lt;textarea rows="10" cols="20" name="letter" id="letter"&gt;Tell us why you are fit for this role&lt;/textarea&gt;
+    &lt;br&gt;
+    &lt;label for="exp"&gt;Years of Professional exeperience:&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="text" name="exp" id="exp"&gt;
+    &lt;br&gt;
+    &lt;label for="startDate"&gt;Earliest possible start date:&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="date" name="startDate" id="startDate"&gt;
+    &lt;hr&gt;
+    &lt;h2&gt;Skills and availability&lt;/h2&gt;
+    &lt;br&gt;
+    &lt;label for="skills"&gt;Primary skills (choose one):&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="radio" name="skills" id="Frontend"&gt;
+    &lt;label for="Frontend"&gt;Frontend Developer&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="radio" name="skills" id="Backend"&gt;
+    &lt;label for="Backend"&gt;Backend Developer&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="radio" name="skills" id="Fullstack"&gt;
+    &lt;label for="Fullstack"&gt;Fullstack Developer&lt;/label&gt;
+    &lt;br&gt;
+    &lt;label for="Additional-skills"&gt;Additional Skills(Select all that apply):&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="checkbox" name="react" id="react"&gt;
+    &lt;label for="react"&gt;React&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="checkbox" name="Node.js" id="Node.js"&gt;
+    &lt;label for="Node.js"&gt;Node.js&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="checkbox" name="Database Management" id="Database Management"&gt;
+    &lt;label for="Database Management"&gt;Database Management&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="checkbox" name="Cloud/DevOps" id="Cloud/DevOps"&gt;
+    &lt;label for="Cloud/DevOps"&gt;Cloud/DevOps&lt;/label&gt;
+    &lt;br&gt;
+    &lt;label for="work-type"&gt;Preferred Work Type:&lt;/label&gt;
+    &lt;br&gt;
+    &lt;select name="Full-Time" id="Full-time"&gt;Full-Time
+        &lt;option value="Full-time"&gt;Full-Time&lt;/option&gt;
+        &lt;option value="Remote"&gt;Remote&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;hr&gt;
+    &lt;h2&gt;Final Confirmation&lt;/h2&gt;
+    &lt;input type="checkbox" name="confirmation" id="confirmation"&gt;
+    &lt;label for="confirmation"&gt;Im legally authorized to work in thuis country&lt;/label&gt;
+    &lt;br&gt;
+    &lt;label for="hear"&gt;How don you hear about us?&lt;/label&gt;
+    &lt;br&gt;
+    &lt;textarea name="hear" id="hear"&gt;e.g.Linkdin,company&lt;/textarea&gt;
+    &lt;br&gt;
+    &lt;br&gt;
+    &lt;button type="submit"&gt;Submit Application&lt;/button&gt;
+    &lt;button&gt;Clear form&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+ <p><b>Output:</b></p>
+ <form action="">
+    <h2>Personal Information</h2>
+    <label for="name">Full Name:</label>
+    <br>
+    <input type="text" name="UserName" id="name">
+    <br>
+    <label for="email">Email:</label>
+    <br>
+    <input type="text" name="Email" id="email">
+    <br>
+    <label for="Linkdin">Linkdin Profilr URL:</label>
+    <br>
+    <input type="text" name="linkdin" id="Linkdin" placeholder="https://linkdin.com/in/yourname">
+    <hr>
+    <h2>Professional Experience</h2>
+    <label for="file">Upload your Resume (PDF or DOCX):</label>
+    <br>
+    <input type="file" name="file" id="file">
+    <br>
+    <label for="letter">Cover letter:</label>
+    <br>
+    <textarea rows="10" cols="20" name="letter" id="letter">Tell us why you are fit for this role</textarea>
+    <br>
+    <label for="exp">Years of Professional exeperience:</label>
+    <br>
+    <input type="text" name="exp" id="exp">
+    <br>
+    <label for="startDate">Earliest possible start date:</label>
+    <br>
+    <input type="date" name="startDate" id="startDate">
+    <hr>
+    <h2>Skills and availability</h2>
+    <br>
+    <label for="skills">Primary skills (choose one):</label>
+    <br>
+    <input type="radio" name="skills" id="Frontend">
+    <label for="Frontend">Frontend Developer</label>
+    <br>
+    <input type="radio" name="skills" id="Backend">
+    <label for="Backend">Backend Developer</label>
+    <br>
+    <input type="radio" name="skills" id="Fullstack">
+    <label for="Fullstack">Fullstack Developer</label>
+    <br>
+    <label for="Additional-skills">Additional Skills(Select all that apply):</label>
+    <br>
+    <input type="checkbox" name="react" id="react">
+    <label for="react">React</label>
+    <br>
+    <input type="checkbox" name="Node.js" id="Node.js">
+    <label for="Node.js">Node.js</label>
+    <br>
+    <input type="checkbox" name="Database Management" id="Database Management">
+    <label for="Database Management">Database Management</label>
+    <br>
+    <input type="checkbox" name="Cloud/DevOps" id="Cloud/DevOps">
+    <label for="Cloud/DevOps">Cloud/DevOps</label>
+    <br>
+    <label for="work-type">Preferred Work Type:</label>
+    <br>
+    <select name="Full-Time" id="Full-time">Full-Time
+        <option value="Full-time">Full-Time</option>
+        <option value="Remote">Remote</option>
+    </select>
+    <hr>
+    <h2>Final Confirmation</h2>
+    <input type="checkbox" name="confirmation" id="confirmation">
+    <label for="confirmation">Im legally authorized to work in thuis country</label>
+    <br>
+    <label for="hear">How don you hear about us?</label>
+    <br>
+    <textarea name="hear" id="hear">e.g.Linkdin,company</textarea>
+    <br>
+    <br>
+    <button type="submit">Submit Application</button>
+    <button>Clear form</button>
+</form>
+  <footer>
+    <hr>
+    <p>&copy; 2025 Coder Army | <a href="index.html">Back to Index</a></p>
+  </footer>
+</body>
+</html>

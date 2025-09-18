@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day4 - File Paths, Boilerplate Code, Class, Div and ID</title>
+</head>
+<body>
+
+ 
+  <h1>Day4 - File Paths, Boilerplate Code, Class, Div and ID</h1>
+      <nav>
+            <a href="index.html">Back to Index</a>
+        </nav>
+        <hr>
+        <main>
+   <h2>File Path System:</h2>
+  <h3>1. Key Idea</h3>
+  <p>A website is a collection of files (HTML, CSS, JS, images, etc.) stored in folders.  
+  To connect these files, we use <b>file paths</b>.</p>
+
+  <h3>2. Relative File Paths</h3>
+  <p>Paths written in relation to the current file. Used for your own project files.</p>
+
+  <pre>
+my-website/
+├── index.html
+├── about.html
+├── images/
+│   └── logo.png
+└── pages/
+    └── contact.html
+  </pre>
+
+  <ul>
+    <li><b>Same folder:</b>  
+      <pre><code>&lt;a href="about.html"&gt;About Us&lt;/a&gt;</code></pre>
+    </li>
+    <li><b>Go into sub-folder:</b>  
+      <pre><code>&lt;img src="images/logo.png" alt="Logo"&gt;</code></pre>
+    </li>
+    <li><b>Go up to parent folder:</b>  
+      <pre><code>&lt;img src="../images/logo.png" alt="Logo"&gt;</code></pre>
+    </li>
+  </ul>
+
+  <h3>3. Absolute File Paths</h3>
+  <p>Full URL starting with <code>http://</code> or <code>https://</code>. Used for external resources.</p>
+
+ &lt;a href="https://www.google.com"&gt; Google &lt;/a&gt;
+
+<p><b>Output:</b></p>
+
+<a href="https://www.google.com">Google</a>
+</pre>
+
+  <h3>Why not use absolute paths for your own files?</h3>
+
+A beginner might be tempted to copy the full path from their computer, like this: <br> <br>
+
+<b> "C:/Users/Arjun/Desktop/my-website/images/logo.png"</b> <br> <br>
+<h4>The Core Problem</h4>
+
+<p>This is a major mistake: using full computer paths like 
+<code>C:/Users/.../logo.png</code>.</p>
+
+<p>Such an address only works on your own computer.  
+Once you upload the website to a server, that path becomes meaningless, and the image will break.</p>
+
+<p>Think of a web browser (Chrome, Firefox, etc.) as a <b>secure prison</b> for the code it runs.  
+This prison is called a <b>sandbox</b>.</p>
+
+<p><b>The Inmates:</b> The HTML, CSS, and JavaScript code you load.</p>
+<p><b>The Prison Walls:</b> The browser itself.</p>
+
+<p>The main rule of this sandbox:  
+<b>Code inside the browser cannot freely access your computer’s files.</b></p>
+
+<h4>A Malicious Website Example</h4>
+
+<p>Imagine if this security rule didn’t exist.  
+You could visit a website like <i>evil-website.com</i>, and it could try to run code such as:</p>
+
+<pre>
+"C:/Users/Arjun/Documents/MyPrivatePasswords.txt">
+</pre>
+
+<p>If allowed, this would let the site read your personal files, photos, and documents.  
+It would be a huge security disaster.</p>
+
+<p>That’s why relative paths are safe.  
+They only describe file locations relative to each other and will always work on any computer or server.</p>
+
+
+  <h3>5. Rules of Thumb</h3>
+  <ol>
+    <li>Use <b>Relative Paths</b> for your own project files.</li>
+    <li>Use <b>Absolute Paths</b> only for external resources.</li>
+  </ol>
+    <hr>
+   <h2>HTML Boilerplate Code</h2>
+
+  <h3>1. First Principle</h3>
+  <p>A web browser needs <b>specific, predictable instructions</b>.  
+  You cannot just write <code>&lt;h1&gt;</code> and expect it to know the document type, language, or setup.</p>
+
+  <h3>2. Core Problem</h3>
+  <p>We need to give the browser setup information <b>before</b> visible content (like paragraphs and images).</p>
+  <p>This includes:</p>
+  <ul>
+    <li>What version of HTML?</li>
+    <li>What character encoding?</li>
+    <li>What should the tab title be?</li>
+    <li>How should it behave on mobile vs desktop?</li>
+  </ul>
+
+  <h3>3. The Solution - Boilerplate</h3>
+  <p>A <b>boilerplate</b> is a standard starting template.  
+  It is like the blueprint of a house before adding walls and windows.</p>
+
+  <img src="images/day4/boilerPlate.webp" height="300px" width="550px" alt="Boiler plate image">
+
+  <h3>4. Explanation of Each Line</h3>
+
+  <p><b>1. &lt;!DOCTYPE html&gt;</b> – Tells the browser to use HTML5 in standards mode, not old quirks mode.</p>
+  <p><b>2. &lt;html lang="en"&gt;</b> – Root element, declares language (important for SEO and accessibility).</p>
+  <p><b>3. &lt;head&gt;...&lt;/head&gt;</b> – Stores metadata (not shown on the page).</p>
+  <p><b>4. &lt;meta charset="UTF-8"&gt;</b> – Uses UTF-8 encoding so all characters display correctly.</p>
+  <p><b>5. &lt;meta name="viewport"&gt;</b> – Makes the page responsive on mobile devices.</p>
+  <p><b>6. &lt;title&gt;...&lt;/title&gt;</b> – Sets the tab title, bookmark name, and helps with SEO.</p>
+  <p><b>7. &lt;body&gt;...&lt;/body&gt;</b> – Contains the visible content of the webpage.</p>
+
+  <h3>5. Why Website Works Without Boilerplate</h3>
+  <p>Browsers are designed to be <b>forgiving</b>.  
+  They guess missing pieces instead of breaking the page.</p>
+    <p>What happens if boilerplate is missing:</p>
+    <img src="images/day4/NoBoilerPlate.webp" height="150px" width="900px" alt="">
+
+  <ul>
+    <li>No <code>&lt;!DOCTYPE html&gt;</code> → Browser uses <b>Quirks Mode</b> (unpredictable rendering).</li>
+    <li>No <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code> → Browser auto-generates them internally.</li>
+    <li>No <code>&lt;meta charset="UTF-8"&gt;</code> → Browser guesses encoding, may break special characters.</li>
+    <li>No <code>&lt;title&gt;</code> → Browser shows filename as tab title.</li>
+  </ul>
+
+  <h3>6. Why Boilerplate is Still Necessary</h3>
+  <ol>
+    <li><b>Consistency:</b> Prevents quirks mode and ensures predictable rendering.</li>
+    <li><b>Correct Characters:</b> UTF-8 avoids broken text like â€™ instead of ’.</li>
+    <li><b>Mobile Friendly:</b> Viewport meta ensures readability on phones.</li>
+    <li><b>SEO & Accessibility:</b> Tags like <code>lang</code> and <code>title</code> help search engines and screen readers.</li>
+  </ol>
+
+  <h3>Conclusion</h3>
+  <p>The HTML boilerplate is not extra code – it’s the <b>foundation</b> for every webpage.  
+  It ensures your site is correct, professional, and future-proof.</p>
+   <hr>
+    <h2>Class, Div and ID</h2>
+
+    <h3>The &lt;div&gt; Element</h3>
+    <p>
+      The <code>&lt;div&gt;</code> element is a container used to group other HTML elements.  
+      It does not add meaning by itself, but it helps organize content into sections.
+    </p>
+    <pre><code>&lt;div&gt;
+  &lt;h2&gt;Welcome&lt;/h2&gt;
+  &lt;p&gt;This is inside a div&lt;/p&gt;
+&lt;/div&gt;
+    </code></pre>
+
+    <h3>The class Attribute</h3>
+    <p>
+      The <code>class</code> attribute is used to apply the same style or behavior 
+      to multiple elements. Multiple elements can share the same class name.
+    </p>
+    <pre><code>&lt;div class="box"&gt;Content 1&lt;/div&gt;
+&lt;div class="box"&gt;Content 2&lt;/div&gt;
+    </code></pre>
+    <p>Here both divs share the class <code>box</code>, so they can be styled or targeted together.</p>
+
+    <h3>The id Attribute</h3>
+    <p>
+      The <code>id</code> attribute is used to uniquely identify one element in the document.  
+      Each id must be unique and can only be used once per page.
+    </p>
+    <pre><code>&lt;div id="header"&gt;This is the header section&lt;/div&gt;
+    </code></pre>
+    <p>This id can be used for styling, JavaScript actions, or as a link anchor.</p>
+
+    <h2>Difference Between class and id</h2>
+    <ul>
+      <li><code>class</code> → Can be reused on many elements.</li>
+      <li><code>id</code> → Unique, used for one element only.</li>
+      <li><code>class</code> is like giving the same “group name” to multiple elements.</li>
+      <li><code>id</code> is like giving a unique roll number to a single element.</li>
+    </ul>
+
+    <h3>Example of Both Together</h3>
+    <pre><code>&lt;div id="main" class="container"&gt;
+  &lt;h2&gt;Hello&lt;/h2&gt;
+  &lt;p&gt;This div has both an id and a class.&lt;/p&gt;
+&lt;/div&gt;
+    </code></pre>
+    </main>
+     <footer>
+        <hr>
+        <p>&copy; 2025 Coder Army | <a href="index.html">Back to Index</a></p>
+    </footer>
+</body>
+</html>
